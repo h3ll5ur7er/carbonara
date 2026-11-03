@@ -32,6 +32,8 @@ const proposal = {
 };
 
 /** The managers behind the bridge, recording what they were asked. */
+const devPack = { packId: "dsp", files: [{ path: "manifest.yaml", size: 7 }] };
+
 function fakeManagers() {
   const calls: string[] = [];
   const record =
@@ -70,6 +72,15 @@ function fakeManagers() {
         categories: [],
         unlocks: [],
       }),
+    },
+    authoring: {
+      listDevPacks: record("authoring.listDevPacks", []),
+      readPackFile: record("authoring.readPackFile", "id: dsp"),
+      validatePack: record("authoring.validatePack", { issues: [] }),
+      scaffoldPack: record("authoring.scaffoldPack", devPack),
+      writePackFile: record("authoring.writePackFile", devPack),
+      deletePackFile: record("authoring.deletePackFile", devPack),
+      installDevPack: record("authoring.installDevPack", { issues: [] }),
     },
   });
   return { backend, calls };
@@ -129,6 +140,13 @@ describe("the MCP bridge", () => {
       compare_recipes: { documentId: "doc-1", item: "iron-ingot", perSecond: 1 },
       apply_proposal: { proposalId: "proposal-1", label: "Plan iron" },
       convert_rate: { documentId: "doc-1", amount: 2, unit: "yellow belt" },
+      list_dev_packs: {},
+      read_pack_file: { packId: "dsp", path: "manifest.yaml" },
+      validate_pack: { packId: "dsp" },
+      scaffold_pack: { packId: "dsp", name: "Dyson Sphere Program" },
+      write_pack_file: { packId: "dsp", path: "data/items.yaml", content: "items: []" },
+      delete_pack_file: { packId: "dsp", path: "data/items.yaml" },
+      install_dev_pack: { packId: "dsp" },
     };
     for (const { tool, manager, method } of mcpTools(managers)) {
       const response = await call(tool, args[tool] ?? { documentId: "doc-1" });

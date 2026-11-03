@@ -221,6 +221,10 @@ Before you publish:
 - **CREDITS.md:** where the data and icons come from. If they come from a game, record the publisher's permission or the fan-content policy that covers them ([[Architecture/Game packs]], Assets and permissions).
 - **`engine`:** `^1.2` while your pack uses recipe categories or unlocks (pack format 1.2), `^1.1` while it uses starters (1.1), `^1` otherwise. A Carbonara that reads an older format refuses the pack with a clear message instead of half-loading it.
 
+## With an AI assistant
+
+The desktop app's MCP server can write a pack for you ([[Architecture/MCP server]], Pack authoring). Connect your assistant (*AI access and activity*, `Mod+Shift+A`, has the setup for Claude Code, Claude Desktop and others), switch on *Pack authoring* there, and ask it to "create a Carbonara pack for <game>"; the `create_pack` prompt tells it how. It starts a dev pack in the app, writes the files above, validates them and installs the pack, so you can start a factory with it while it works and see each change. The pack stays in the app until you build it: copy the files out and run `carbonara-pack build` (step 6). Its plugin is plain JavaScript (`plugin/index.js`), and icons aren't written this way yet.
+
 ## Editor help
 
 Point your editor at the schemas for completion and inline errors. With the YAML language server (VS Code's YAML extension), a comment on the first line does it:

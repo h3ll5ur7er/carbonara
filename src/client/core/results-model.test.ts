@@ -48,6 +48,14 @@ describe("createResultsModel", () => {
     expect(model.store.getState().results["a"]?.version).toBe(5);
   });
 
+  it("takes the document's version solved again, when its pack changed", async () => {
+    const { model, bus } = setup(results("a", 3));
+    await model.watch("a");
+    const again = { ...results("a", 3), totals: { raw: { ore: 1 }, buildings: {} } };
+    bus.publish("resultsChanged", again);
+    expect(model.store.getState().results["a"]).toBe(again);
+  });
+
   it("keeps results that arrived while the first load was under way", async () => {
     const { model, bus } = setup(results("a", 1));
     const watching = model.watch("a");

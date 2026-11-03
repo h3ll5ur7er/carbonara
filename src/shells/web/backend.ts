@@ -2,6 +2,7 @@
 // and serves them over a transport (the backend worker's message port).
 import builtInPacks from "virtual:built-in-packs";
 import { createAutosavedDocumentStore } from "../../access/documents/autosave";
+import { createDevPackStore } from "../../access/packs/dev-packs";
 import { createPackLibrary, type IsolatePlugin } from "../../access/packs/library";
 import { createMemoryProposalStore } from "../../access/proposals/memory";
 import { createPreferenceStore } from "../../access/preferences/preferences";
@@ -11,6 +12,7 @@ import type { ElkRunner } from "../../engines/layout/arrange";
 import { managers, type Events } from "../../contracts/managers";
 import type { EventMessage, Request } from "../../contracts/rpc";
 import { createAnalysisManager } from "../../managers/analysis";
+import { createAuthoringManager } from "../../managers/authoring";
 import { createEditingManager } from "../../managers/editing";
 import { createPacksManager } from "../../managers/packs";
 import { createPlanningManager } from "../../managers/planning";
@@ -76,6 +78,12 @@ export function startBackend(
     packs: createPacksManager({ library: packs, bus }),
     analysis: createAnalysisManager({ bus, documents, packs }),
     planning: createPlanningManager({ documents, packs, proposals, events: bus, layout }),
+    // Packs written through MCP's pack authoring tools, kept apart from the installed ones until installed.
+    authoring: createAuthoringManager({
+      devPacks: createDevPackStore(storage("carbonara-dev-packs")),
+      library: packs,
+      bus,
+    }),
   });
   transport.listen(async (message) => {
     await restored;

@@ -147,6 +147,18 @@ export function createAnalysisManager({ bus, documents, packs }: AnalysisDepende
     else if (state) state.patched = undefined;
     void schedule(documentId);
   });
+  // A pack installed again (a new version, a dev pack after a change) or removed: the documents on it solve again,
+  // whole and from scratch, at the same version. Pack changes are rare; documents on other packs stay as they are.
+  bus.subscribe("packsChanged", ({ packs: installed }) => {
+    const hashes = new Map(installed.map((info) => [info.manifest.id, info.hash]));
+    for (const [documentId, state] of states) {
+      const pack = state.compiler?.pack.info;
+      if (!pack || hashes.get(pack.manifest.id) === pack.hash) continue;
+      state.patched = undefined;
+      delete state.solver;
+      void schedule(documentId);
+    }
+  });
   bus.subscribe("documentsChanged", ({ documents: open }) => {
     const ids = new Set(open.map((info) => info.id));
     for (const documentId of states.keys()) if (!ids.has(documentId)) forget(documentId);

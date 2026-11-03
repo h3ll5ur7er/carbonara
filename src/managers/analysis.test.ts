@@ -120,6 +120,40 @@ beforeAll(async () => {
 });
 
 describe("the analysis manager", () => {
+  it("solves a document again when its pack is replaced, at the same version", async () => {
+    const packs = [template];
+    const { bus, edit, nextResults } = setUp(packs);
+    const first = nextResults();
+    edit(waterLoop());
+    const before = await first;
+    // The same pack, its furnaces twice as fast: half as many smelt the same plates.
+    const data = template.data;
+    const buildings = data.buildings.map((building) =>
+      building.id === "furnace" ? { ...building, speed: building.speed * 2 } : building,
+    );
+    const faster: LoadedPack = {
+      ...template,
+      info: { ...template.info, hash: "sha256-faster" },
+      data: { ...data, buildings },
+    };
+    packs[0] = faster;
+    const again = nextResults();
+    bus.publish("packsChanged", { packs: [faster.info] });
+    const after = await again;
+    expect(after.version).toBe(before.version);
+    expect(after.nodes.smelt?.activity).toBeCloseTo((before.nodes.smelt?.activity ?? 0) / 2, 9);
+  });
+
+  it("leaves documents alone when the packs change but theirs doesn't", async () => {
+    const { bus, edit, nextResults, published } = setUp();
+    const first = nextResults();
+    edit(waterLoop());
+    await first;
+    bus.publish("packsChanged", { packs: [template.info] });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(published).toHaveLength(1);
+  });
+
   it("solves a document when it changes and publishes the results", async () => {
     const { edit, nextResults } = setUp();
     const published = nextResults();

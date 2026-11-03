@@ -33,20 +33,23 @@ export function createResultsModel(connector: ResultsConnector): ResultsModel {
   const looking = new Map<string, number>();
   const key = (documentId: string, graph: string) => `${documentId}\u0000${graph}`;
 
-  /** Keeps whichever results belong to the newer document version. */
+  /**
+   * Keeps whichever results belong to the newer document version. Results of the same version that come later are
+   * the document solved again with its pack replaced (a new version, a dev pack after a change), so they win.
+   */
   function offer(results: AnalysisResults | null): void {
     if (!results) return;
     const { documentId, graph } = results;
     if (graph === "root") {
       if (!watched.has(documentId)) return;
       const current = store.getState().results[documentId];
-      if (current && current.version >= results.version) return;
+      if (current && current.version > results.version) return;
       store.setState(({ results: all }) => ({ results: { ...all, [documentId]: results } }));
       return;
     }
     if (!looking.has(key(documentId, graph))) return;
     const current = store.getState().blueprints[documentId]?.[graph];
-    if (current && current.version >= results.version) return;
+    if (current && current.version > results.version) return;
     store.setState(({ blueprints }) => ({
       blueprints: { ...blueprints, [documentId]: { ...blueprints[documentId], [graph]: results } },
     }));

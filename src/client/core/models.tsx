@@ -8,6 +8,7 @@ import type { PackData } from "../../contracts/pack";
 import type { AnalysisResults } from "../../contracts/results";
 import { useConnector, type Connector } from "./connector";
 import { createReadModel, selectDocument, type ReadModel } from "./read-model";
+import { packsRevision, usePacksRevision } from "./packs-revision";
 import { createResultsModel, type ResultsModel } from "./results-model";
 import { createWorkspaceModel, type WorkspaceModel, type WorkspaceState } from "./workspace-model";
 
@@ -15,7 +16,7 @@ interface ClientModels {
   readModel: ReadModel;
   workspace: WorkspaceModel;
   results: ResultsModel;
-  /** Pack data by pack id, loaded once per session (packs change rarely and are large). */
+  /** Pack data by pack id, loaded once until the packs change (they change rarely and are large). */
   packData: (packId: string) => Promise<PackData>;
 }
 
@@ -73,6 +74,7 @@ export function useActiveDocument(): ActiveDocument {
 
 export function usePackData(packId: string | undefined): PackData | undefined {
   const { packData: load } = useModels();
+  const revision = usePacksRevision();
   const [loaded, setLoaded] = useState<{ packId: string; data: PackData }>();
   useEffect(() => {
     if (!packId) return;
@@ -83,19 +85,22 @@ export function usePackData(packId: string | undefined): PackData | undefined {
     return () => {
       current = false;
     };
-  }, [load, packId]);
+    // Loads again when the packs change: the loader keys by the revision.
+  }, [load, packId, revision]);
   return loaded && loaded.packId === packId ? loaded.data : undefined;
 }
 
 function packDataLoader(connector: Connector): (packId: string) => Promise<PackData> {
   const cache = new Map<string, Promise<PackData>>();
+  const revision = packsRevision(connector);
   return (packId) => {
-    let data = cache.get(packId);
+    const key = `${packId}#${revision.current()}`;
+    let data = cache.get(key);
     if (!data) {
       data = connector.packs.getPackData({ packId });
       // A failed load (pack removed, backend restarting) may succeed next time.
-      data.catch(() => cache.delete(packId));
-      cache.set(packId, data);
+      data.catch(() => cache.delete(key));
+      cache.set(key, data);
     }
     return data;
   };

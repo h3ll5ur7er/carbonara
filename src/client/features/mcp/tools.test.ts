@@ -30,6 +30,13 @@ describe("the MCP tools", () => {
       "convert_rate → planning.convertRate",
       "list_packs → packs.listPacks",
       "get_pack_data → packs.getPackData",
+      "list_dev_packs → authoring.listDevPacks",
+      "read_pack_file → authoring.readPackFile",
+      "validate_pack → authoring.validatePack",
+      "scaffold_pack → authoring.scaffoldPack",
+      "write_pack_file → authoring.writePackFile",
+      "delete_pack_file → authoring.deletePackFile",
+      "install_dev_pack → authoring.installDevPack",
     ]);
   });
 

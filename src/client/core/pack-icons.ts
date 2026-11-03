@@ -4,6 +4,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { PackData } from "../../contracts/pack";
 import { useConnector, type Connector } from "./connector";
+import { packsRevision, usePacksRevision } from "./packs-revision";
 
 export interface PackIcons {
   /** Icon URLs by item id. */
@@ -29,11 +30,13 @@ const loads = new WeakMap<Connector, Map<string, Promise<Record<string, string>>
 function load(connector: Connector, packId: string): Promise<Record<string, string>> {
   let packs = loads.get(connector);
   if (!packs) loads.set(connector, (packs = new Map()));
-  let icons = packs.get(packId);
+  // Loaded again once the packs change: a pack may have been installed again.
+  const key = `${packId}#${packsRevision(connector).current()}`;
+  let icons = packs.get(key);
   if (!icons) {
     // No icons is a fine answer (a backend without them, as in scenes): the monograms stand in.
     icons = connector.packs.getPackIcons({ packId }).catch(() => ({}));
-    packs.set(packId, icons);
+    packs.set(key, icons);
   }
   return icons;
 }
@@ -41,6 +44,7 @@ function load(connector: Connector, packId: string): Promise<Record<string, stri
 /** The icons of the pack whose data this is; none until they load. */
 export function usePackIconsOf(packId: string | undefined, pack: PackData | undefined): PackIcons {
   const connector = useConnector();
+  const revision = usePacksRevision();
   const [loaded, setLoaded] = useState<{ packId: string; urls: Record<string, string> }>();
   useEffect(() => {
     if (!packId) return;
@@ -49,7 +53,7 @@ export function usePackIconsOf(packId: string | undefined, pack: PackData | unde
     return () => {
       current = false;
     };
-  }, [connector, packId]);
+  }, [connector, packId, revision]);
   const urls = loaded && loaded.packId === packId ? loaded.urls : undefined;
   return useMemo(() => (urls ? iconsOf(pack, urls) : NONE), [pack, urls]);
 }

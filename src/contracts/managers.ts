@@ -8,7 +8,7 @@ import { ArrangeOptions } from "./layout";
 import type { OpenDocument } from "./access";
 import type { Patch } from "./patches";
 import type { Issue } from "./issues";
-import { Id, type PackData, type PackManifest, type RateUnit } from "./pack";
+import { Id, RateUnit, type PackData, type PackManifest } from "./pack";
 import type { PluginDescription } from "./plugin";
 import { Preferences } from "./preferences";
 import type { AnalysisResults, EdgeResult, NodeItems, NodeResult } from "./results";
@@ -86,6 +86,37 @@ export interface PackInspection {
   hash: string;
   issues: Issue[];
 }
+
+/** A pack being written through the pack authoring tools, kept in the app as its text files. */
+export interface DevPack {
+  packId: string;
+  /** Its files in path order, with their size in characters. */
+  files: { path: string; size: number }[];
+}
+
+/** Whether a dev pack is a valid pack, and if not, why. */
+export interface PackValidation {
+  /** Every problem, as "file:line:column: what is wrong"; none when the pack is valid. */
+  issues: string[];
+  /** What the pack holds, when it is valid. */
+  counts?: Record<"items" | "buildings" | "recipes" | "logistics" | "resources" | "starters", number>;
+}
+
+/** What installing a dev pack did: the pack as the library lists it, or why it isn't valid. */
+export type DevPackInstall = PackValidation & { installed?: PackInfo };
+
+/** The files a dev pack may have: text only, and only where the packs engine reads them. */
+export const DevPackPath = z
+  .string()
+  .regex(
+    /^(manifest\.yaml|README\.md|CREDITS\.md|(data|starters)\/[a-z0-9][a-z0-9._-]*\.(yaml|yml|json)|plugin\/[a-z0-9][a-z0-9._-]*\.js)$/,
+  )
+  .describe(
+    "A file of the pack: manifest.yaml, README.md, CREDITS.md, data/<name>.yaml (merged in name order), " +
+      "starters/<id>.yaml (a starter factory) or plugin/<name>.js (the plugin, one module). Lowercase names.",
+  );
+
+const devPackRef = z.object({ packId: Id.describe("The dev pack's id, as in its manifest.") });
 
 /** Something the planner should make: an item at a rate. */
 export const PlanTarget = z.object({
@@ -421,6 +452,66 @@ export const managers = {
     inspectPack: method<PackInspection>()(z.object({ bytes: z.instanceof(Uint8Array) })),
     installPack: method<Result<PackInfo>>()(z.object({ bytes: z.instanceof(Uint8Array) })),
     removePack: method<undefined>()(z.object({ packId: z.string().min(1) })),
+  },
+  /** Writing packs in the app, for MCP clients (docs/Architecture/MCP-server.md, Pack authoring). */
+  authoring: {
+    listDevPacks: method<DevPack[]>()(none, {
+      tool: "list_dev_packs",
+      group: "read",
+      description: "List the packs being written in Carbonara (dev packs) and their files.",
+    }),
+    readPackFile: method<string>()(devPackRef.extend({ path: DevPackPath }), {
+      tool: "read_pack_file",
+      group: "read",
+      description: "Read a file of a dev pack.",
+    }),
+    validatePack: method<PackValidation>()(devPackRef, {
+      tool: "validate_pack",
+      group: "read",
+      description:
+        "Check a dev pack as Carbonara reads packs: the manifest, every data file against the schema, and that " +
+        "every recipe, building and item it names exists. Problems come as file:line:column: what is wrong.",
+    }),
+    scaffoldPack: method<DevPack>()(
+      z.object({
+        packId: Id.describe("The new pack's id: lowercase letters, digits, . _ -, such as dyson-sphere-program."),
+        name: z.string().min(1).describe("The pack's name, usually the game's."),
+        game: z.object({ name: z.string().min(1), version: z.string().min(1).optional() }).optional(),
+        rate: RateUnit.default("per_second").describe("The unit the game shows rates in: belt capacities use it."),
+      }),
+      {
+        tool: "scaffold_pack",
+        group: "authoring",
+        description:
+          "Start a new dev pack: a valid, empty pack with a manifest, a data file per section (items, " +
+          "buildings, recipes, logistics, resources), a plugin that does nothing, a README and CREDITS. Fill it " +
+          "in with write_pack_file. Fails if a dev pack with that id exists.",
+      },
+    ),
+    writePackFile: method<DevPack>()(
+      devPackRef.extend({
+        path: DevPackPath,
+        content: z.string().max(8_000_000).describe("The whole file: it replaces what the file held."),
+      }),
+      {
+        tool: "write_pack_file",
+        group: "authoring",
+        description: "Create or replace a file of a dev pack. Check the pack with validate_pack afterwards.",
+      },
+    ),
+    deletePackFile: method<DevPack>()(devPackRef.extend({ path: DevPackPath }), {
+      tool: "delete_pack_file",
+      group: "authoring",
+      description: "Delete a file of a dev pack.",
+    }),
+    installDevPack: method<DevPackInstall>()(devPackRef, {
+      tool: "install_dev_pack",
+      group: "authoring",
+      description:
+        "Validate a dev pack and, when it is valid, install it in Carbonara (replacing an earlier install, or " +
+        "standing in for the built-in pack with its id), so the person can start factories with it and the " +
+        "planning tools can use it. Call again after changing it.",
+    }),
   },
 } as const;
 

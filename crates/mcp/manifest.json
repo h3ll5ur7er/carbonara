@@ -1976,6 +1976,221 @@
         "readOnlyHint": true,
         "openWorldHint": false
       }
+    },
+    {
+      "name": "list_dev_packs",
+      "description": "List the packs being written in Carbonara (dev packs) and their files.",
+      "group": "read",
+      "manager": "authoring",
+      "method": "listDevPacks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_pack_file",
+      "description": "Read a file of a dev pack.",
+      "group": "read",
+      "manager": "authoring",
+      "method": "readPackFile",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*(@[a-z0-9._-]+)?$",
+            "description": "The dev pack's id, as in its manifest."
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(manifest\\.yaml|README\\.md|CREDITS\\.md|(data|starters)\\/[a-z0-9][a-z0-9._-]*\\.(yaml|yml|json)|plugin\\/[a-z0-9][a-z0-9._-]*\\.js)$",
+            "description": "A file of the pack: manifest.yaml, README.md, CREDITS.md, data/<name>.yaml (merged in name order), starters/<id>.yaml (a starter factory) or plugin/<name>.js (the plugin, one module). Lowercase names."
+          }
+        },
+        "required": [
+          "packId",
+          "path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "validate_pack",
+      "description": "Check a dev pack as Carbonara reads packs: the manifest, every data file against the schema, and that every recipe, building and item it names exists. Problems come as file:line:column: what is wrong.",
+      "group": "read",
+      "manager": "authoring",
+      "method": "validatePack",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*(@[a-z0-9._-]+)?$",
+            "description": "The dev pack's id, as in its manifest."
+          }
+        },
+        "required": [
+          "packId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "scaffold_pack",
+      "description": "Start a new dev pack: a valid, empty pack with a manifest, a data file per section (items, buildings, recipes, logistics, resources), a plugin that does nothing, a README and CREDITS. Fill it in with write_pack_file. Fails if a dev pack with that id exists.",
+      "group": "authoring",
+      "manager": "authoring",
+      "method": "scaffoldPack",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*(@[a-z0-9._-]+)?$",
+            "description": "The new pack's id: lowercase letters, digits, . _ -, such as dyson-sphere-program."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The pack's name, usually the game's."
+          },
+          "game": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "rate": {
+            "default": "per_second",
+            "description": "The unit the game shows rates in: belt capacities use it.",
+            "type": "string",
+            "enum": [
+              "per_second",
+              "per_minute",
+              "per_hour"
+            ]
+          }
+        },
+        "required": [
+          "packId",
+          "name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "write_pack_file",
+      "description": "Create or replace a file of a dev pack. Check the pack with validate_pack afterwards.",
+      "group": "authoring",
+      "manager": "authoring",
+      "method": "writePackFile",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*(@[a-z0-9._-]+)?$",
+            "description": "The dev pack's id, as in its manifest."
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(manifest\\.yaml|README\\.md|CREDITS\\.md|(data|starters)\\/[a-z0-9][a-z0-9._-]*\\.(yaml|yml|json)|plugin\\/[a-z0-9][a-z0-9._-]*\\.js)$",
+            "description": "A file of the pack: manifest.yaml, README.md, CREDITS.md, data/<name>.yaml (merged in name order), starters/<id>.yaml (a starter factory) or plugin/<name>.js (the plugin, one module). Lowercase names."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 8000000,
+            "description": "The whole file: it replaces what the file held."
+          }
+        },
+        "required": [
+          "packId",
+          "path",
+          "content"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_pack_file",
+      "description": "Delete a file of a dev pack.",
+      "group": "authoring",
+      "manager": "authoring",
+      "method": "deletePackFile",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*(@[a-z0-9._-]+)?$",
+            "description": "The dev pack's id, as in its manifest."
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(manifest\\.yaml|README\\.md|CREDITS\\.md|(data|starters)\\/[a-z0-9][a-z0-9._-]*\\.(yaml|yml|json)|plugin\\/[a-z0-9][a-z0-9._-]*\\.js)$",
+            "description": "A file of the pack: manifest.yaml, README.md, CREDITS.md, data/<name>.yaml (merged in name order), starters/<id>.yaml (a starter factory) or plugin/<name>.js (the plugin, one module). Lowercase names."
+          }
+        },
+        "required": [
+          "packId",
+          "path"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "install_dev_pack",
+      "description": "Validate a dev pack and, when it is valid, install it in Carbonara (replacing an earlier install, or standing in for the built-in pack with its id), so the person can start factories with it and the planning tools can use it. Call again after changing it.",
+      "group": "authoring",
+      "manager": "authoring",
+      "method": "installDevPack",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*(@[a-z0-9._-]+)?$",
+            "description": "The dev pack's id, as in its manifest."
+          }
+        },
+        "required": [
+          "packId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false
+      }
     }
   ],
   "resources": [
@@ -2046,7 +2261,7 @@
           "required": true
         }
       ],
-      "text": "Help me create a Carbonara game pack for {{game}}.\n\nRead the resources carbonara://schemas/pack-manifest.json, carbonara://schemas/pack-data.json and carbonara://docs/plugin-api.ts first. A pack is a folder with a manifest.yaml, data/*.yaml files (items, buildings, recipes, logistics, resources) and, for rules the data can't express, a plugin/index.ts. Take the numbers from the game's own data, and use no assets the game's publisher hasn't allowed. Write the files for me, then have me run `pnpm carbonara-pack validate <folder>` and fix what it reports."
+      "text": "Help me create a Carbonara game pack for {{game}}.\n\n1. Read the resources carbonara://schemas/pack-manifest.json, carbonara://schemas/pack-data.json and carbonara://docs/plugin-api.ts. Look at an installed pack with get_pack_data to see how a finished one reads.\n2. Start a dev pack with scaffold_pack (the pack authoring tools need me to switch Pack authoring on in Carbonara; ask me if they are refused). Use the unit the game shows rates in.\n3. Fill in the data with write_pack_file: items, buildings (crafting speed, power), recipes (seconds per craft at speed 1, amounts per craft, the buildings that run each one, the default first), belts and pipes, raw resources. Split large sections over several data files. Take the numbers from the game's own data, say in CREDITS.md where they come from, and use no assets the game's publisher hasn't allowed.\n4. Run validate_pack after each step and fix every problem it lists; each names the file, line and column.\n5. Put rules the data can't express (productivity bonuses, modules, clock speeds) in plugin/index.js, a single JavaScript module whose default export implements the plugin API.\n6. install_dev_pack when it validates, then tell me so I can start a factory with it. Check a few recipes by planning with plan_production in that factory."
     }
   ]
 }

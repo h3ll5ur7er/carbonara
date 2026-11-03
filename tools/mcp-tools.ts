@@ -140,7 +140,12 @@ const PROMPTS: ManifestPrompt[] = [
     arguments: [{ name: "game", description: "The game the pack is for.", required: true }],
     text: `Help me create a Carbonara game pack for {{game}}.
 
-Read the resources carbonara://schemas/pack-manifest.json, carbonara://schemas/pack-data.json and carbonara://docs/plugin-api.ts first. A pack is a folder with a manifest.yaml, data/*.yaml files (items, buildings, recipes, logistics, resources) and, for rules the data can't express, a plugin/index.ts. Take the numbers from the game's own data, and use no assets the game's publisher hasn't allowed. Write the files for me, then have me run \`pnpm carbonara-pack validate <folder>\` and fix what it reports.`,
+1. Read the resources carbonara://schemas/pack-manifest.json, carbonara://schemas/pack-data.json and carbonara://docs/plugin-api.ts. Look at an installed pack with get_pack_data to see how a finished one reads.
+2. Start a dev pack with scaffold_pack (the pack authoring tools need me to switch Pack authoring on in Carbonara; ask me if they are refused). Use the unit the game shows rates in.
+3. Fill in the data with write_pack_file: items, buildings (crafting speed, power), recipes (seconds per craft at speed 1, amounts per craft, the buildings that run each one, the default first), belts and pipes, raw resources. Split large sections over several data files. Take the numbers from the game's own data, say in CREDITS.md where they come from, and use no assets the game's publisher hasn't allowed.
+4. Run validate_pack after each step and fix every problem it lists; each names the file, line and column.
+5. Put rules the data can't express (productivity bonuses, modules, clock speeds) in plugin/index.js, a single JavaScript module whose default export implements the plugin API.
+6. install_dev_pack when it validates, then tell me so I can start a factory with it. Check a few recipes by planning with plan_production in that factory.`,
   },
 ];
 

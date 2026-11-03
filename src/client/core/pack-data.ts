@@ -3,18 +3,21 @@
 import { useEffect, useState } from "react";
 import type { PackData } from "../../contracts/pack";
 import { useConnector, type Connector } from "./connector";
+import { packsRevision, usePacksRevision } from "./packs-revision";
 
 const loads = new WeakMap<Connector, Map<string, Promise<PackData>>>();
 
 function load(connector: Connector, packId: string): Promise<PackData> {
   let packs = loads.get(connector);
   if (!packs) loads.set(connector, (packs = new Map()));
-  let data = packs.get(packId);
+  // Loaded again once the packs change: a pack may have been installed again.
+  const key = `${packId}#${packsRevision(connector).current()}`;
+  let data = packs.get(key);
   if (!data) {
     data = connector.packs.getPackData({ packId });
     // A failed load (pack removed, backend restarting) may succeed next time.
-    data.catch(() => packs.delete(packId));
-    packs.set(packId, data);
+    data.catch(() => packs.delete(key));
+    packs.set(key, data);
   }
   return data;
 }
@@ -22,6 +25,7 @@ function load(connector: Connector, packId: string): Promise<PackData> {
 /** The pack's data once loaded; undefined before, and without a pack. `onError` hears why a load failed. */
 export function usePackDataOf(packId: string | undefined, onError?: (error: unknown) => void): PackData | undefined {
   const connector = useConnector();
+  const revision = usePacksRevision();
   const [loaded, setLoaded] = useState<{ packId: string; data: PackData }>();
   useEffect(() => {
     if (!packId) return;
@@ -35,6 +39,6 @@ export function usePackDataOf(packId: string | undefined, onError?: (error: unkn
     };
     // The error report is for this load; a new callback doesn't load again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [connector, packId]);
+  }, [connector, packId, revision]);
   return loaded && loaded.packId === packId ? loaded.data : undefined;
 }

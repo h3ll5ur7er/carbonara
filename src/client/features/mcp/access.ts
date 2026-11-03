@@ -8,7 +8,11 @@ export const GROUPS: { group: McpGroup; title: string; description: string }[] =
   { group: "read", title: "Read", description: "Look at open factories, their results and the game packs." },
   { group: "plan", title: "Plan", description: "Plan production lines as proposals you accept or discard." },
   { group: "edit", title: "Edit", description: "Change factories. Every change is one step you can undo." },
-  { group: "authoring", title: "Pack authoring", description: "Create and change packs in development folders." },
+  {
+    group: "authoring",
+    title: "Pack authoring",
+    description: "Write packs in Carbonara (dev packs) and install them.",
+  },
 ];
 
 export type CallStatus = "running" | "done" | "failed" | "refused";
