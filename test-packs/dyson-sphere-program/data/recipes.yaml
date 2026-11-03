@@ -1,0 +1,1463 @@
+# Recipes: seconds per craft at speed 1 and amounts per craft. The first building is the default.
+categories:
+  - { id: components, name: "Components" }
+  - { id: buildings, name: "Buildings" }
+
+unlocks:
+  - { id: applied-superconductor, name: "Applied Superconductor" }
+  - { id: artificial-star-technology, name: "Artificial Star" }
+  - { id: automatic-metallurgy, name: "Automatic Metallurgy" }
+  - { id: basic-assembling-processes, name: "Basic Assembling" }
+  - { id: basic-chemical-engineering, name: "Basic Chemical Engineering" }
+  - { id: basic-logistics-system, name: "Basic Logistics System" }
+  - { id: casimir-crystal-technology, name: "Casimir Crystal" }
+  - { id: controlled-annihilation-reaction, name: "Controlled Annihilation Reaction" }
+  - { id: crystal-smelting, name: "Crystal Smelting" }
+  - { id: deuterium-fractionation-technology, name: "Deuterium Fractionation" }
+  - { id: df-antimatter-capsule-tech, name: "Antimatter Capsule" }
+  - { id: df-attack-drone-tech, name: "Attack Drone" }
+  - { id: df-battlefield-analysis-base-tech, name: "Battlefield Analysis Base" }
+  - { id: df-combustible-unit-tech, name: "Combustible Unit" }
+  - { id: df-corvette-tech, name: "Corvette" }
+  - { id: df-crystal-explosive-unit-tech, name: "Crystal Explosive Unit" }
+  - { id: df-crystal-shell-set-tech, name: "Crystal Shell Set" }
+  - { id: df-destroyer-tech, name: "Destroyer" }
+  - { id: df-digital-analog-computation, name: "Digital Analog Computation" }
+  - { id: df-engine-tech, name: "Engine" }
+  - { id: df-explosive-unit-tech, name: "Explosive Unit" }
+  - { id: df-gravity-missile-set-tech, name: "Gravity Missile Set" }
+  - { id: df-high-density-controlled-annihilation, name: "High-Density Controlled Annihilation" }
+  - { id: df-high-explosive-shell-set-tech, name: "High-Explosive Shell Set" }
+  - { id: df-implosion-cannon-tech, name: "Implosion Cannon" }
+  - { id: df-jammer-tower-tech, name: "Jammer Tower" }
+  - { id: df-matter-recombination, name: "Matter Recombination" }
+  - { id: df-missile-turret-tech, name: "Missile Turret" }
+  - { id: df-negentropy-recursion, name: "Negentropy Recursion" }
+  - { id: df-planetary-defense-system, name: "Planetary Defense System" }
+  - { id: df-plasma-turret-tech, name: "Plasma Turret" }
+  - { id: df-precision-drone-tech, name: "Precision Drone" }
+  - { id: df-prototype-tech, name: "Prototype" }
+  - { id: df-signal-tower-tech, name: "Signal Tower" }
+  - { id: df-superalloy-ammo-box-tech, name: "Superalloy Ammo Box" }
+  - { id: df-supersonic-missile-set-tech, name: "Supersonic Missile Set" }
+  - { id: df-suppressing-capsule-tech, name: "Suppressing Capsule" }
+  - { id: df-titanium-ammo-box-tech, name: "Titanium Ammo Box" }
+  - { id: df-weapon-system, name: "Weapon System" }
+  - { id: dirac-inversion-mechanism, name: "Dirac Inversion Mechanism" }
+  - { id: distribution-logistics-system, name: "Distribution Logistics System" }
+  - { id: electromagnetic-drive, name: "Electromagnetic Drive" }
+  - { id: electromagnetic-matrix-technology, name: "Electromagnetic Matrix" }
+  - { id: electromagnetism, name: "Electromagnetism" }
+  - { id: energy-matrix-technology, name: "Energy Matrix" }
+  - { id: energy-storage, name: "Energy Storage" }
+  - { id: environment-modification, name: "Reclamation" }
+  - { id: fluid-storage-encapsulation, name: "Fluid Storage Encapsulation" }
+  - { id: gas-giants-exploitation, name: "Gas Giants Exploitation" }
+  - { id: geothermal-extraction, name: "Geothermal Extraction" }
+  - { id: gravitational-wave-refraction, name: "Gravitational Wave Refraction" }
+  - { id: gravity-matrix-technology, name: "Gravity Matrix" }
+  - { id: high-efficiency-logistics-system, name: "High-Efficiency Logistics System" }
+  - { id: high-efficiency-plasma-control, name: "High-Efficiency Plasma Control" }
+  - { id: high-speed-assembling-processes, name: "High-Speed Assembling" }
+  - { id: high-strength-crystal, name: "High-Strength Crystal" }
+  - { id: high-strength-glass, name: "High-Strength Glass" }
+  - { id: high-strength-lightweight-structure, name: "High-Strength Lightweight Structure" }
+  - { id: high-strength-material, name: "High-Strength Material" }
+  - { id: high-strength-titanium-alloy, name: "High-Strength Titanium Alloy" }
+  - { id: hydrogen-fuel-rod-technology, name: "Hydrogen Fuel Rod" }
+  - { id: improved-logistics-system, name: "Upgraded Logistics System" }
+  - { id: information-matrix-technology, name: "Information Matrix" }
+  - { id: integrated-logistics-system, name: "Integrated Logistics System" }
+  - { id: interstellar-logistics-system, name: "Interstellar Logistics System" }
+  - { id: interstellar-power-transmission, name: "Interstellar Power Transmission" }
+  - { id: magnetic-levitation-technology, name: "Magnetic Levitation" }
+  - { id: magnetic-particle-trap, name: "Magnetic Particle Trap" }
+  - { id: mesoscopic-quantum-entanglement, name: "Mesoscopic Quantum Entanglement" }
+  - { id: mini-fusion-power-generation, name: "Mini Fusion Power Generation" }
+  - { id: miniature-particle-collider-technology, name: "Miniature Particle Collider" }
+  - { id: particle-control-technology, name: "Particle Control" }
+  - { id: photon-frequency-conversion, name: "Photon Frequency Conversion" }
+  - { id: photon-spotlight-mining-technology, name: "Photon Spotlight Mining" }
+  - { id: plane-filter-smelting-technology, name: "Plane-Filter Smelting" }
+  - { id: planetary-logistics-system, name: "Planetary Logistics System" }
+  - { id: plasma-extract-refining, name: "Plasma Extract Refining" }
+  - { id: polymer-chemical-engineering, name: "Polymer chemical engineering" }
+  - { id: processor-technology, name: "Processor" }
+  - { id: proliferator-1-technology, name: "Proliferator Mk.I" }
+  - { id: proliferator-2-technology, name: "Proliferator Mk.II" }
+  - { id: proliferator-3-technology, name: "Proliferator Mk.III" }
+  - { id: quantum-chip-technology, name: "Quantum Chip" }
+  - { id: quantum-printing-technology, name: "Quantum Printing" }
+  - { id: ray-receiver-technology, name: "Ray Receiver" }
+  - { id: reforming-refine-technology, name: "Reformed Refinement" }
+  - { id: reinforced-thruster-technology, name: "Reinforced Thruster" }
+  - { id: satellite-power-distribution-system, name: "Satellite Power Distribution System" }
+  - { id: semiconductor-material, name: "Semiconductor Material" }
+  - { id: smelting-purification, name: "Smelting Purification" }
+  - { id: solar-collection, name: "Solar Collection" }
+  - { id: solar-sail-orbit-system, name: "Solar Sail Orbit System" }
+  - { id: steel-smelting, name: "Steel Smelting" }
+  - { id: strange-matter-technology, name: "Strange Matter" }
+  - { id: structure-matrix-technology, name: "Structure Matrix" }
+  - { id: super-magnetic-field-generator, name: "Super Magnetic Field Generator" }
+  - { id: thermal-power, name: "Thermal Power" }
+  - { id: thruster-technology, name: "Thruster" }
+  - { id: titanium-smelting, name: "Titanium Smelting" }
+  - { id: universe-matrix-technology, name: "Universe Matrix" }
+  - { id: vertical-launching-silo-technology, name: "Vertical Launching Silo" }
+  - { id: wave-function-interference, name: "Wave Function Interference" }
+  - { id: x-ray-cracking-technology, name: "X-Ray Cracking" }
+  - { id: holo-beacon-tech, name: "Holo Beacon" }
+  - { id: df-dark-fog-lens-tech, name: "Dark Fog Lens" }
+
+recipes:
+  - id: tesla-tower
+    name: "Tesla Tower"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { iron-ingot: 2, magnetic-coil: 1 }
+    out: { tesla-tower: 1 }
+    category: buildings
+    unlock: electromagnetism
+  - id: wireless-power-tower
+    name: "Wireless Power Tower"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { plasma-exciter: 3, tesla-tower: 1 }
+    out: { wireless-power-tower: 1 }
+    category: buildings
+    unlock: high-efficiency-plasma-control
+  - id: satellite-substation
+    name: "Satellite Substation"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { frame-material: 2, super-magnetic-ring: 10, wireless-power-tower: 1 }
+    out: { satellite-substation: 1 }
+    category: buildings
+    unlock: satellite-power-distribution-system
+  - id: wind-turbine
+    name: "Wind Turbine"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { gear: 1, iron-ingot: 6, magnetic-coil: 3 }
+    out: { wind-turbine: 1 }
+    category: buildings
+    unlock: electromagnetism
+  - id: thermal-power-plant
+    name: "Thermal Power Plant"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { gear: 4, iron-ingot: 10, magnetic-coil: 4, stone-brick: 4 }
+    out: { thermal-power-plant: 1 }
+    category: buildings
+    unlock: thermal-power
+  - id: solar-panel
+    name: "Solar Panel"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { circuit-board: 5, copper-ingot: 10, high-purity-silicon: 10 }
+    out: { solar-panel: 1 }
+    category: buildings
+    unlock: solar-collection
+  - id: accumulator
+    name: "Accumulator"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { crystal-silicon: 3, iron-ingot: 6, super-magnetic-ring: 1 }
+    out: { accumulator: 1 }
+    category: buildings
+    unlock: energy-storage
+  - id: geothermal-power-station
+    name: "Geothermal Power Station"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { copper-ingot: 20, photon-combiner: 4, steel: 15, super-magnetic-ring: 1 }
+    out: { geothermal-power-station: 1 }
+    category: buildings
+    unlock: geothermal-extraction
+  - id: mini-fusion-power-plant
+    name: "Mini Fusion Power Plant"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 10
+    in: { carbon-nanotube: 8, processor: 4, super-magnetic-ring: 10, titanium-alloy: 12 }
+    out: { mini-fusion-power-plant: 1 }
+    category: buildings
+    unlock: mini-fusion-power-generation
+  - id: energy-exchanger
+    name: "Energy Exchanger"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 15
+    in: { particle-container: 8, processor: 40, steel: 40, titanium-alloy: 40 }
+    out: { energy-exchanger: 1 }
+    category: buildings
+    unlock: interstellar-power-transmission
+  - id: ray-receiver
+    name: "Ray Receiver"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 8
+    in: { high-purity-silicon: 20, photon-combiner: 10, processor: 5, steel: 20, super-magnetic-ring: 20 }
+    out: { ray-receiver: 1 }
+    category: buildings
+    unlock: ray-receiver-technology
+  - id: artificial-star
+    name: "Artificial Star"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 30
+    in: { annihilation-constraint-sphere: 10, frame-material: 20, quantum-chip: 10, titanium-alloy: 20 }
+    out: { artificial-star: 1 }
+    category: buildings
+    unlock: artificial-star-technology
+  - id: accumulator-discharge
+    name: "Accumulator (Discharge)"
+    buildings: [energy-exchanger]
+    time: 10
+    in: { accumulator-full: 1 }
+    out: { accumulator: 1 }
+    category: buildings
+    unlock: interstellar-power-transmission
+  - id: accumulator-full
+    name: "Accumulator (full)"
+    buildings: [energy-exchanger]
+    time: 10
+    in: { accumulator: 1 }
+    out: { accumulator-full: 1 }
+    category: buildings
+    unlock: interstellar-power-transmission
+  - id: conveyor-belt-1
+    name: "Conveyor Belt MK.I"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { gear: 1, iron-ingot: 2 }
+    out: { conveyor-belt-1: 3 }
+    category: buildings
+    unlock: basic-logistics-system
+  - id: conveyor-belt-2
+    name: "Conveyor Belt MK.II"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { conveyor-belt-1: 3, electromagnetic-turbine: 1 }
+    out: { conveyor-belt-2: 3 }
+    category: buildings
+    unlock: high-efficiency-logistics-system
+  - id: conveyor-belt-3
+    name: "Conveyor Belt MK.III"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { conveyor-belt-2: 3, graphene: 1, super-magnetic-ring: 1 }
+    out: { conveyor-belt-3: 3 }
+    category: buildings
+    unlock: planetary-logistics-system
+  - id: splitter
+    name: "Splitter"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { circuit-board: 1, gear: 2, iron-ingot: 3 }
+    out: { splitter: 1 }
+    category: buildings
+    unlock: improved-logistics-system
+  - id: automatic-piler
+    name: "Automatic Piler"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { gear: 4, processor: 2, steel: 3, super-magnetic-ring: 1 }
+    out: { automatic-piler: 1 }
+    category: buildings
+    unlock: integrated-logistics-system
+  - id: traffic-monitor
+    name: "Traffic Monitor"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { circuit-board: 2, gear: 2, glass: 1, iron-ingot: 3 }
+    out: { traffic-monitor: 1 }
+    category: buildings
+    unlock: improved-logistics-system
+  - id: spray-coater
+    name: "Spray Coater"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { circuit-board: 2, microcrystalline-component: 2, plasma-exciter: 2, steel: 4 }
+    out: { spray-coater: 1 }
+    category: buildings
+    unlock: proliferator-1-technology
+  - id: storage-1
+    name: "Depot MK.I"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { iron-ingot: 4, stone-brick: 4 }
+    out: { storage-1: 1 }
+    category: buildings
+    unlock: basic-logistics-system
+  - id: storage-2
+    name: "Depot MK.II"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { steel: 8, stone-brick: 8 }
+    out: { storage-2: 1 }
+    category: buildings
+    unlock: high-efficiency-logistics-system
+  - id: storage-tank
+    name: "Storage Tank"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { glass: 4, iron-ingot: 8, stone-brick: 4 }
+    out: { storage-tank: 1 }
+    category: buildings
+    unlock: fluid-storage-encapsulation
+  - id: logistics-distributor
+    name: "Logistics Distributor"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 8
+    in: { iron-ingot: 8, plasma-exciter: 4, processor: 4 }
+    out: { logistics-distributor: 1 }
+    category: buildings
+    unlock: distribution-logistics-system
+  - id: planetary-logistics-station
+    name: "Planetary Logistics Station"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 20
+    in: { particle-container: 20, processor: 40, steel: 40, titanium-ingot: 40 }
+    out: { planetary-logistics-station: 1 }
+    category: buildings
+    unlock: planetary-logistics-system
+  - id: interstellar-logistics-station
+    name: "Interstellar Logistics Station"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 30
+    in: { particle-container: 20, planetary-logistics-station: 1, titanium-alloy: 40 }
+    out: { interstellar-logistics-station: 1 }
+    category: buildings
+    unlock: interstellar-logistics-system
+  - id: orbital-collector
+    name: "Orbital Collector"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 30
+    in: { accumulator-full: 20, interstellar-logistics-station: 1, reinforced-thruster: 20, super-magnetic-ring: 50 }
+    out: { orbital-collector: 1 }
+    category: buildings
+    unlock: gas-giants-exploitation
+  - id: sorter-1
+    name: "Sorter MK.I"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { circuit-board: 1, iron-ingot: 1 }
+    out: { sorter-1: 1 }
+    category: buildings
+    unlock: basic-logistics-system
+  - id: sorter-2
+    name: "Sorter MK.II"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { electric-motor: 1, sorter-1: 2 }
+    out: { sorter-2: 2 }
+    category: buildings
+    unlock: improved-logistics-system
+  - id: sorter-3
+    name: "Sorter MK.III"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { electromagnetic-turbine: 1, sorter-2: 2 }
+    out: { sorter-3: 2 }
+    category: buildings
+    unlock: high-efficiency-logistics-system
+  - id: sorter-4
+    name: "Pile Sorter"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { processor: 1, sorter-3: 2, super-magnetic-ring: 1 }
+    out: { sorter-4: 1 }
+    category: buildings
+    unlock: integrated-logistics-system
+  - id: mining-machine
+    name: "Mining Machine"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { circuit-board: 2, gear: 2, iron-ingot: 4, magnetic-coil: 2 }
+    out: { mining-machine: 1 }
+    category: buildings
+    unlock: electromagnetism
+  - id: advanced-mining-machine
+    name: "Advanced Mining Machine"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 20
+    in:
+      { frame-material: 10, optical-grating-crystal: 40, quantum-chip: 4, super-magnetic-ring: 10, titanium-alloy: 20 }
+    out: { advanced-mining-machine: 1 }
+    category: buildings
+    unlock: photon-spotlight-mining-technology
+  - id: water-pump
+    name: "Water Pump"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { circuit-board: 2, electric-motor: 4, iron-ingot: 8, stone-brick: 4 }
+    out: { water-pump: 1 }
+    category: buildings
+    unlock: fluid-storage-encapsulation
+  - id: oil-extractor
+    name: "Oil Extractor"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 8
+    in: { circuit-board: 6, plasma-exciter: 4, steel: 12, stone-brick: 12 }
+    out: { oil-extractor: 1 }
+    category: buildings
+    unlock: plasma-extract-refining
+  - id: oil-refinery
+    name: "Oil Refinery"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { circuit-board: 6, plasma-exciter: 6, steel: 10, stone-brick: 10 }
+    out: { oil-refinery: 1 }
+    category: buildings
+    unlock: plasma-extract-refining
+  - id: fractionator
+    name: "Fractionator"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { glass: 4, processor: 1, steel: 8, stone-brick: 4 }
+    out: { fractionator: 1 }
+    category: buildings
+    unlock: deuterium-fractionation-technology
+  - id: chemical-plant
+    name: "Chemical Plant"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { circuit-board: 2, glass: 8, steel: 8, stone-brick: 8 }
+    out: { chemical-plant: 1 }
+    category: buildings
+    unlock: basic-chemical-engineering
+  - id: quantum-chemical-plant
+    name: "Quantum Chemical Plant"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 10
+    in: { chemical-plant: 1, quantum-chip: 3, strange-matter: 3, titanium-glass: 10 }
+    out: { quantum-chemical-plant: 1 }
+    category: buildings
+    unlock: mesoscopic-quantum-entanglement
+  - id: miniature-particle-collider
+    name: "Miniature Particle Collider"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 15
+    in: { frame-material: 20, graphene: 10, processor: 8, super-magnetic-ring: 25, titanium-alloy: 20 }
+    out: { miniature-particle-collider: 1 }
+    category: buildings
+    unlock: miniature-particle-collider-technology
+  - id: arc-smelter
+    name: "Arc Smelter"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { circuit-board: 4, iron-ingot: 4, magnetic-coil: 2, stone-brick: 2 }
+    out: { arc-smelter: 1 }
+    category: buildings
+    unlock: automatic-metallurgy
+  - id: plane-smelter
+    name: "Plane Smelter"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { arc-smelter: 1, frame-material: 5, plane-filter: 4, unipolar-magnet: 15 }
+    out: { plane-smelter: 1 }
+    category: buildings
+    unlock: plane-filter-smelting-technology
+  - id: df-negentropy-smelter
+    name: "Negentropy Smelter"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { df-energy-shard: 30, df-negentropy-singularity: 10, plane-smelter: 1, quantum-chip: 4 }
+    out: { df-negentropy-smelter: 1 }
+    category: buildings
+    unlock: df-negentropy-recursion
+  - id: assembling-machine-1
+    name: "Assembling Machine Mk.I"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { circuit-board: 4, gear: 8, iron-ingot: 4 }
+    out: { assembling-machine-1: 1 }
+    category: buildings
+    unlock: basic-assembling-processes
+  - id: assembling-machine-2
+    name: "Assembling Machine Mk.II"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { assembling-machine-1: 1, graphene: 8, processor: 4 }
+    out: { assembling-machine-2: 1 }
+    category: buildings
+    unlock: high-speed-assembling-processes
+  - id: assembling-machine-3
+    name: "Assembling Machine Mk.III"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { assembling-machine-2: 1, particle-broadband: 8, quantum-chip: 2 }
+    out: { assembling-machine-3: 1 }
+    category: buildings
+    unlock: quantum-printing-technology
+  - id: df-recomposing-assembler
+    name: "Re-composing Assembler"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { assembling-machine-3: 1, df-energy-shard: 30, df-matter-recombinator: 10, quantum-chip: 4 }
+    out: { df-recomposing-assembler: 1 }
+    category: buildings
+    unlock: df-matter-recombination
+  - id: matrix-lab
+    name: "Matrix Lab"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { circuit-board: 4, glass: 4, iron-ingot: 8, magnetic-coil: 4 }
+    out: { matrix-lab: 1 }
+    category: buildings
+    unlock: electromagnetic-matrix-technology
+  - id: df-self-evolution-lab
+    name: "Self-evolution Lab"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { df-dark-fog-matrix: 20, df-silicon-based-neuron: 10, matrix-lab: 1, quantum-chip: 4 }
+    out: { df-self-evolution-lab: 1 }
+    category: buildings
+    unlock: df-digital-analog-computation
+  - id: holo-beacon
+    name: "Holo Beacon"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { iron-ingot: 3, prism: 4, plasma-exciter: 2, circuit-board: 2 }
+    out: { holo-beacon: 1 }
+    category: buildings
+    unlock: holo-beacon-tech
+  - id: em-rail-ejector
+    name: "EM-Rail Ejector"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { gear: 20, processor: 5, steel: 20, super-magnetic-ring: 10 }
+    out: { em-rail-ejector: 1 }
+    category: buildings
+    unlock: solar-sail-orbit-system
+  - id: vertical-launching-silo
+    name: "Vertical Launching Silo"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 30
+    in: { frame-material: 30, graviton-lens: 20, quantum-chip: 10, titanium-alloy: 80 }
+    out: { vertical-launching-silo: 1 }
+    category: buildings
+    unlock: vertical-launching-silo-technology
+  - id: df-gauss-turret
+    name: "Gauss Turret"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { circuit-board: 2, gear: 8, iron-ingot: 8, magnetic-coil: 4 }
+    out: { df-gauss-turret: 1 }
+    category: buildings
+    unlock: df-weapon-system
+  - id: df-missile-turret
+    name: "Missile Turret"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { circuit-board: 12, df-engine: 6, electric-motor: 6, steel: 8 }
+    out: { df-missile-turret: 1 }
+    category: buildings
+    unlock: df-missile-turret-tech
+  - id: df-implosion-cannon
+    name: "Implosion Cannon"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { circuit-board: 10, electric-motor: 8, steel: 10, super-magnetic-ring: 2 }
+    out: { df-implosion-cannon: 1 }
+    category: buildings
+    unlock: df-implosion-cannon-tech
+  - id: df-laser-turret
+    name: "Laser Turret"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { circuit-board: 6, photon-combiner: 9, plasma-exciter: 6, steel: 9 }
+    out: { df-laser-turret: 1 }
+    category: buildings
+    unlock: df-planetary-defense-system
+  - id: df-plasma-turret
+    name: "Plasma Turret"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 10
+    in: { plasma-exciter: 5, processor: 5, super-magnetic-ring: 10, titanium-alloy: 20, titanium-glass: 10 }
+    out: { df-plasma-turret: 1 }
+    category: buildings
+    unlock: df-plasma-turret-tech
+  - id: df-plasma-turret-sr
+    name: "SR Plasma Turret"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 8
+    in: { plasma-exciter: 5, processor: 5, steel: 15, super-magnetic-ring: 5 }
+    out: { df-plasma-turret-sr: 1 }
+    category: buildings
+    unlock: df-plasma-turret-tech
+  - id: df-battlefield-analysis-base
+    name: "Battlefield Analysis Base"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { circuit-board: 18, df-engine: 12, microcrystalline-component: 6, steel: 12 }
+    out: { df-battlefield-analysis-base: 1 }
+    category: buildings
+    unlock: df-battlefield-analysis-base-tech
+  - id: df-jammer-tower
+    name: "Jammer Tower"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { copper-ingot: 12, diamond: 6, plasma-exciter: 9, processor: 3 }
+    out: { df-jammer-tower: 1 }
+    category: buildings
+    unlock: df-jammer-tower-tech
+  - id: df-signal-tower
+    name: "Signal Tower"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { crystal-silicon: 6, steel: 12, wireless-power-tower: 2 }
+    out: { df-signal-tower: 1 }
+    category: buildings
+    unlock: df-signal-tower-tech
+  - id: df-planetary-shield-generator
+    name: "Planetary Shield Generator"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 10
+    in: { electromagnetic-turbine: 20, particle-container: 5, steel: 20, super-magnetic-ring: 5 }
+    out: { df-planetary-shield-generator: 1 }
+    category: buildings
+    unlock: df-planetary-defense-system
+  - id: iron-ingot
+    name: "Iron Ingot"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 1
+    in: { iron-ore: 1 }
+    out: { iron-ingot: 1 }
+    category: components
+  - id: copper-ingot
+    name: "Copper Ingot"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 1
+    in: { copper-ore: 1 }
+    out: { copper-ingot: 1 }
+    category: components
+  - id: high-purity-silicon
+    name: "High-purity Silicon"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 2
+    in: { silicon-ore: 2 }
+    out: { high-purity-silicon: 1 }
+    category: components
+    unlock: smelting-purification
+  - id: titanium-ingot
+    name: "Titanium Ingot"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 2
+    in: { titanium-ore: 2 }
+    out: { titanium-ingot: 1 }
+    category: components
+    unlock: titanium-smelting
+  - id: stone-brick
+    name: "Stone Brick"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 1
+    in: { stone: 1 }
+    out: { stone-brick: 1 }
+    category: components
+  - id: energetic-graphite
+    name: "Energetic Graphite"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 2
+    in: { coal: 2 }
+    out: { energetic-graphite: 1 }
+    category: components
+    unlock: smelting-purification
+  - id: plasma-refining
+    name: "Plasma Refining"
+    buildings: [oil-refinery]
+    time: 4
+    in: { crude-oil: 2 }
+    out: { hydrogen: 1, refined-oil: 2 }
+    category: components
+    unlock: plasma-extract-refining
+  - id: graphene
+    name: "Graphene"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 3
+    in: { energetic-graphite: 3, sulfuric-acid: 1 }
+    out: { graphene: 2 }
+    category: components
+    unlock: applied-superconductor
+  - id: plastic
+    name: "Plastic"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 3
+    in: { energetic-graphite: 1, refined-oil: 2 }
+    out: { plastic: 1 }
+    category: components
+    unlock: basic-chemical-engineering
+  - id: proliferator-1
+    name: "Proliferator Mk.I"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 0.5
+    in: { coal: 1 }
+    out: { proliferator-1: 1 }
+    category: components
+    unlock: proliferator-1-technology
+  - id: proliferator-2
+    name: "Proliferator Mk.II"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { diamond: 1, proliferator-1: 2 }
+    out: { proliferator-2: 1 }
+    category: components
+    unlock: proliferator-2-technology
+  - id: proliferator-3
+    name: "Proliferator Mk.III"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { carbon-nanotube: 1, proliferator-2: 2 }
+    out: { proliferator-3: 1 }
+    category: components
+    unlock: proliferator-3-technology
+  - id: df-magnum-ammo-box
+    name: "Magnum Ammo Box"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { copper-ingot: 3 }
+    out: { df-magnum-ammo-box: 1 }
+    category: components
+    unlock: df-weapon-system
+  - id: df-missile-set
+    name: "Missile Set"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { circuit-board: 3, copper-ingot: 6, df-combustible-unit: 2, df-engine: 1 }
+    out: { df-missile-set: 1 }
+    category: components
+    unlock: df-missile-turret-tech
+  - id: critical-photon
+    name: "Critical Photon"
+    buildings: [ray-receiver]
+    time: 60
+    in: {}
+    out: { critical-photon: 6 }
+    category: components
+    unlock: dirac-inversion-mechanism
+  - id: critical-photon-graviton
+    name: "Critical Photon (Graviton Lens)"
+    buildings: [ray-receiver-pro]
+    time: 60
+    in: {}
+    out: { critical-photon: 12 }
+    category: components
+    unlock: dirac-inversion-mechanism
+    tags: [alternate]
+  - id: critical-photon-dark-fog
+    name: "Critical Photon (Dark Fog Lens)"
+    buildings: [ray-receiver-dark-fog]
+    time: 60
+    in: {}
+    out: { critical-photon: 24 }
+    category: components
+    unlock: dirac-inversion-mechanism
+    tags: [alternate]
+  - id: magnet
+    name: "Magnet"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 1.5
+    in: { iron-ore: 1 }
+    out: { magnet: 1 }
+    category: components
+  - id: magnetic-coil
+    name: "Magnetic Coil"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { copper-ingot: 1, magnet: 2 }
+    out: { magnetic-coil: 2 }
+    category: components
+  - id: crystal-silicon
+    name: "Crystal Silicon"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 2
+    in: { high-purity-silicon: 1 }
+    out: { crystal-silicon: 1 }
+    category: components
+    unlock: crystal-smelting
+  - id: titanium-alloy
+    name: "Titanium Alloy"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 12
+    in: { steel: 4, sulfuric-acid: 8, titanium-ingot: 4 }
+    out: { titanium-alloy: 4 }
+    category: components
+    unlock: high-strength-titanium-alloy
+  - id: glass
+    name: "Glass"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 2
+    in: { stone: 2 }
+    out: { glass: 1 }
+    category: components
+    unlock: automatic-metallurgy
+  - id: diamond
+    name: "Diamond"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 2
+    in: { energetic-graphite: 1 }
+    out: { diamond: 1 }
+    category: components
+    unlock: crystal-smelting
+  - id: x-ray-cracking
+    name: "X-ray Cracking"
+    buildings: [oil-refinery]
+    time: 4
+    in: { hydrogen: 2, refined-oil: 1 }
+    out: { energetic-graphite: 1, hydrogen: 3 }
+    category: components
+    unlock: x-ray-cracking-technology
+    tags: [alternate]
+  - id: graphene-advanced
+    name: "Graphene (advanced)"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 2
+    in: { fire-ice: 2 }
+    out: { graphene: 2, hydrogen: 1 }
+    category: components
+    unlock: applied-superconductor
+    tags: [alternate]
+  - id: organic-crystal
+    name: "Organic Crystal"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 6
+    in: { plastic: 2, refined-oil: 1, water: 1 }
+    out: { organic-crystal: 1 }
+    category: components
+    unlock: polymer-chemical-engineering
+  - id: df-combustible-unit
+    name: "Combustible Unit"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { coal: 3 }
+    out: { df-combustible-unit: 1 }
+    category: components
+    unlock: df-combustible-unit-tech
+  - id: df-explosive-unit
+    name: "Explosive Unit"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 6
+    in: { df-combustible-unit: 2, plastic: 2, sulfuric-acid: 1 }
+    out: { df-explosive-unit: 2 }
+    category: components
+    unlock: df-explosive-unit-tech
+  - id: df-crystal-explosive-unit
+    name: "Crystal Explosive Unit"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 24
+    in: { casimir-crystal: 1, crystal-silicon: 8, df-explosive-unit: 8 }
+    out: { df-crystal-explosive-unit: 8 }
+    category: components
+    unlock: df-crystal-explosive-unit-tech
+  - id: df-titanium-ammo-box
+    name: "Titanium Ammo Box"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { df-magnum-ammo-box: 1, titanium-ingot: 2 }
+    out: { df-titanium-ammo-box: 1 }
+    category: components
+    unlock: df-titanium-ammo-box-tech
+  - id: df-supersonic-missile-set
+    name: "Supersonic Missile Set"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { df-explosive-unit: 4, df-missile-set: 2, processor: 4, thruster: 2 }
+    out: { df-supersonic-missile-set: 2 }
+    category: components
+    unlock: df-supersonic-missile-set-tech
+  - id: steel
+    name: "Steel"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 3
+    in: { iron-ingot: 3 }
+    out: { steel: 1 }
+    category: components
+    unlock: steel-smelting
+  - id: electric-motor
+    name: "Electric Motor"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { gear: 1, iron-ingot: 2, magnetic-coil: 1 }
+    out: { electric-motor: 1 }
+    category: components
+    unlock: electromagnetic-drive
+  - id: crystal-silicon-advanced
+    name: "Crystal Silicon (advanced)"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1.5
+    in: { fractal-silicon: 1 }
+    out: { crystal-silicon: 2 }
+    category: components
+    unlock: particle-control-technology
+    tags: [alternate]
+  - id: titanium-glass
+    name: "Titanium Glass"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { glass: 2, titanium-ingot: 2, water: 2 }
+    out: { titanium-glass: 2 }
+    category: components
+    unlock: high-strength-glass
+  - id: prism
+    name: "Prism"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { glass: 3 }
+    out: { prism: 2 }
+    category: components
+    unlock: high-efficiency-plasma-control
+  - id: diamond-advanced
+    name: "Diamond (advanced)"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 1.5
+    in: { kimberlite-ore: 1 }
+    out: { diamond: 2 }
+    category: components
+    unlock: crystal-smelting
+    tags: [alternate]
+  - id: reforming-refine
+    name: "Reformed Refinement"
+    buildings: [oil-refinery]
+    time: 4
+    in: { coal: 1, hydrogen: 1, refined-oil: 2 }
+    out: { refined-oil: 3 }
+    category: components
+    unlock: reforming-refine-technology
+  - id: titanium-crystal
+    name: "Titanium Crystal"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { organic-crystal: 1, titanium-ingot: 3 }
+    out: { titanium-crystal: 1 }
+    category: components
+    unlock: high-strength-crystal
+  - id: organic-crystal-original
+    name: "Organic Crystal (original)"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { log: 20, plant-fuel: 30, water: 10 }
+    out: { organic-crystal: 1 }
+    category: components
+    unlock: polymer-chemical-engineering
+    tags: [alternate]
+  - id: df-engine
+    name: "Engine"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { copper-ingot: 2, magnetic-coil: 1 }
+    out: { df-engine: 1 }
+    category: components
+    unlock: df-engine-tech
+  - id: thruster
+    name: " - Thruster"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { copper-ingot: 3, steel: 2 }
+    out: { thruster: 1 }
+    category: components
+    unlock: thruster-technology
+  - id: reinforced-thruster
+    name: "Reinforced Thruster"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { electromagnetic-turbine: 5, titanium-alloy: 5 }
+    out: { reinforced-thruster: 1 }
+    category: components
+    unlock: reinforced-thruster-technology
+  - id: df-superalloy-ammo-box
+    name: "Superalloy Ammo Box"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { df-titanium-ammo-box: 1, titanium-alloy: 1 }
+    out: { df-superalloy-ammo-box: 1 }
+    category: components
+    unlock: df-superalloy-ammo-box-tech
+  - id: df-gravity-missile-set
+    name: "Gravity Missile Set"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { df-crystal-explosive-unit: 6, df-supersonic-missile-set: 3, strange-matter: 3 }
+    out: { df-gravity-missile-set: 3 }
+    category: components
+    unlock: df-gravity-missile-set-tech
+  - id: gear
+    name: "Gear"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { iron-ingot: 1 }
+    out: { gear: 1 }
+    category: components
+  - id: electromagnetic-turbine
+    name: "Electromagnetic Turbine"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { electric-motor: 2, magnetic-coil: 2 }
+    out: { electromagnetic-turbine: 1 }
+    category: components
+    unlock: magnetic-levitation-technology
+  - id: silicon-ore
+    name: "Silicon Ore"
+    buildings: [arc-smelter, plane-smelter, df-negentropy-smelter]
+    time: 10
+    in: { stone: 10 }
+    out: { silicon-ore: 1 }
+    category: components
+    unlock: smelting-purification
+    tags: [alternate]
+  - id: circuit-board
+    name: "Circuit Board"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { copper-ingot: 1, iron-ingot: 2 }
+    out: { circuit-board: 2 }
+    category: components
+  - id: graviton-lens
+    name: "Graviton Lens"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { diamond: 4, strange-matter: 1 }
+    out: { graviton-lens: 1 }
+    category: components
+    unlock: gravitational-wave-refraction
+  - id: df-dark-fog-lens
+    name: "Dark Fog Lens"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { graviton-lens: 1, df-dark-fog-matrix: 12 }
+    out: { df-dark-fog-lens: 1 }
+    category: components
+    unlock: df-dark-fog-lens-tech
+  - id: sulfuric-acid
+    name: "Sulfuric Acid"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 6
+    in: { refined-oil: 6, stone: 8, water: 4 }
+    out: { sulfuric-acid: 4 }
+    category: components
+    unlock: basic-chemical-engineering
+  - id: deuterium-fractionation
+    name: "Deuterium Fractionation"
+    buildings: [fractionator]
+    time: 1
+    in: { hydrogen: 0.01 }
+    out: { deuterium: 0.01 }
+    category: components
+    unlock: deuterium-fractionation-technology
+  - id: carbon-nanotube
+    name: "Carbon Nanotube"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 4
+    in: { graphene: 3, titanium-ingot: 1 }
+    out: { carbon-nanotube: 2 }
+    category: components
+    unlock: high-strength-material
+  - id: strange-matter
+    name: "Strange Matter"
+    buildings: [miniature-particle-collider]
+    time: 8
+    in: { deuterium: 10, iron-ingot: 2, particle-container: 2 }
+    out: { strange-matter: 1 }
+    category: components
+    unlock: strange-matter-technology
+  - id: logistics-bot
+    name: "Logistics Bot"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { df-engine: 1, iron-ingot: 2, processor: 1 }
+    out: { logistics-bot: 1 }
+    category: components
+    unlock: distribution-logistics-system
+  - id: logistics-drone
+    name: "Logistics Drone"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { iron-ingot: 5, processor: 2, thruster: 2 }
+    out: { logistics-drone: 1 }
+    category: components
+    unlock: planetary-logistics-system
+  - id: logistics-vessel
+    name: "Interstellar Logistics Vessel"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { processor: 10, reinforced-thruster: 2, titanium-alloy: 10 }
+    out: { logistics-vessel: 1 }
+    category: components
+    unlock: interstellar-logistics-system
+  - id: df-plasma-capsule
+    name: "Plasma Capsule"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { deuterium: 10, graphene: 1, magnet: 2 }
+    out: { df-plasma-capsule: 1 }
+    category: components
+    unlock: df-plasma-turret-tech
+  - id: df-shell-set
+    name: "Shell Set"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1.5
+    in: { copper-ingot: 9, df-combustible-unit: 2 }
+    out: { df-shell-set: 1 }
+    category: components
+    unlock: df-implosion-cannon-tech
+  - id: plasma-exciter
+    name: "Plasma Exciter"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { magnetic-coil: 4, prism: 2 }
+    out: { plasma-exciter: 1 }
+    category: components
+    unlock: high-efficiency-plasma-control
+  - id: super-magnetic-ring
+    name: "Super-magnetic Ring"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { electromagnetic-turbine: 2, energetic-graphite: 1, magnet: 3 }
+    out: { super-magnetic-ring: 1 }
+    category: components
+    unlock: super-magnetic-field-generator
+  - id: particle-broadband
+    name: "Particle Broadband"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 8
+    in: { carbon-nanotube: 2, crystal-silicon: 2, plastic: 1 }
+    out: { particle-broadband: 1 }
+    category: components
+    unlock: particle-control-technology
+  - id: processor
+    name: "Processor"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { circuit-board: 2, microcrystalline-component: 2 }
+    out: { processor: 1 }
+    category: components
+    unlock: processor-technology
+  - id: casimir-crystal
+    name: "Casimir Crystal"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { graphene: 2, hydrogen: 12, titanium-crystal: 1 }
+    out: { casimir-crystal: 1 }
+    category: components
+    unlock: casimir-crystal-technology
+  - id: particle-container
+    name: "Particle Container"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { copper-ingot: 2, electromagnetic-turbine: 2, graphene: 2 }
+    out: { particle-container: 1 }
+    category: components
+    unlock: magnetic-particle-trap
+  - id: deuterium
+    name: "Deuterium"
+    buildings: [miniature-particle-collider]
+    time: 2.5
+    in: { hydrogen: 10 }
+    out: { deuterium: 5 }
+    category: components
+    unlock: miniature-particle-collider-technology
+  - id: carbon-nanotube-advanced
+    name: "Carbon Nanotube (advanced)"
+    buildings: [chemical-plant, quantum-chemical-plant]
+    time: 4
+    in: { spiniform-stalagmite-crystal: 6 }
+    out: { carbon-nanotube: 2 }
+    category: components
+    unlock: high-strength-material
+    tags: [alternate]
+  - id: solar-sail
+    name: "Solar Sail"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { graphene: 1, photon-combiner: 1 }
+    out: { solar-sail: 2 }
+    category: components
+    unlock: solar-sail-orbit-system
+  - id: frame-material
+    name: "Frame Material"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { carbon-nanotube: 4, high-purity-silicon: 1, titanium-alloy: 1 }
+    out: { frame-material: 1 }
+    category: components
+    unlock: high-strength-lightweight-structure
+  - id: dyson-sphere-component
+    name: "Dyson Sphere Component"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 8
+    in: { frame-material: 3, processor: 3, solar-sail: 3 }
+    out: { dyson-sphere-component: 1 }
+    category: components
+    unlock: high-strength-lightweight-structure
+  - id: small-carrier-rocket
+    name: "Small Carrier Rocket"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { deuteron-fuel-rod: 4, dyson-sphere-component: 2, quantum-chip: 2 }
+    out: { small-carrier-rocket: 1 }
+    category: components
+    unlock: vertical-launching-silo-technology
+  - id: df-antimatter-capsule
+    name: "Antimatter Capsule"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { antimatter: 10, df-plasma-capsule: 1, hydrogen: 10, particle-container: 1 }
+    out: { df-antimatter-capsule: 1 }
+    category: components
+    unlock: df-antimatter-capsule-tech
+  - id: df-high-explosive-shell-set
+    name: "High-Explosive Shell Set"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { df-explosive-unit: 2, df-shell-set: 1, titanium-ingot: 6 }
+    out: { df-high-explosive-shell-set: 1 }
+    category: components
+    unlock: df-high-explosive-shell-set-tech
+  - id: photon-combiner
+    name: "Photon Combiner"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { circuit-board: 1, prism: 2 }
+    out: { photon-combiner: 1 }
+    category: components
+    unlock: photon-frequency-conversion
+  - id: photon-combiner-advanced
+    name: "Photon Combiner (advanced)"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 3
+    in: { circuit-board: 1, optical-grating-crystal: 1 }
+    out: { photon-combiner: 1 }
+    category: components
+    unlock: photon-frequency-conversion
+    tags: [alternate]
+  - id: microcrystalline-component
+    name: "Microcrystalline Component"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { copper-ingot: 1, high-purity-silicon: 2 }
+    out: { microcrystalline-component: 1 }
+    category: components
+    unlock: semiconductor-material
+  - id: quantum-chip
+    name: "Quantum Chip"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { plane-filter: 2, processor: 2 }
+    out: { quantum-chip: 1 }
+    category: components
+    unlock: quantum-chip-technology
+  - id: casimir-crystal-advanced
+    name: "Casimir Crystal (advanced)"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { graphene: 2, hydrogen: 12, optical-grating-crystal: 8 }
+    out: { casimir-crystal: 1 }
+    category: components
+    unlock: casimir-crystal-technology
+    tags: [alternate]
+  - id: particle-container-advanced
+    name: "Particle Container (advanced)"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { copper-ingot: 2, unipolar-magnet: 10 }
+    out: { particle-container: 1 }
+    category: components
+    unlock: magnetic-particle-trap
+    tags: [alternate]
+  - id: plane-filter
+    name: "Plane Filter"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 12
+    in: { casimir-crystal: 1, titanium-glass: 2 }
+    out: { plane-filter: 1 }
+    category: components
+    unlock: wave-function-interference
+  - id: annihilation-constraint-sphere
+    name: "Annihilation Constraint Sphere"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 20
+    in: { particle-container: 1, processor: 1 }
+    out: { annihilation-constraint-sphere: 1 }
+    category: components
+    unlock: controlled-annihilation-reaction
+  - id: hydrogen-fuel-rod
+    name: "Hydrogen Fuel Rod"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { hydrogen: 10, titanium-ingot: 1 }
+    out: { hydrogen-fuel-rod: 2 }
+    category: components
+    unlock: hydrogen-fuel-rod-technology
+  - id: deuteron-fuel-rod
+    name: "Deuteron Fuel Rod"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 12
+    in: { deuterium: 20, super-magnetic-ring: 1, titanium-alloy: 1 }
+    out: { deuteron-fuel-rod: 2 }
+    category: components
+    unlock: mini-fusion-power-generation
+  - id: antimatter-fuel-rod
+    name: "Antimatter Fuel Rod"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 24
+    in: { annihilation-constraint-sphere: 1, antimatter: 12, hydrogen: 12, titanium-alloy: 1 }
+    out: { antimatter-fuel-rod: 2 }
+    category: components
+    unlock: controlled-annihilation-reaction
+  - id: df-strange-annihilation-fuel-rod
+    name: "Strange Annihilation Fuel Rod"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 32
+    in: { antimatter-fuel-rod: 8, df-core-element: 1, frame-material: 1, strange-matter: 2 }
+    out: { df-strange-annihilation-fuel-rod: 1 }
+    category: components
+    unlock: df-high-density-controlled-annihilation
+  - id: df-jamming-capsule
+    name: "Jamming Capsule"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { electromagnetic-turbine: 1, hydrogen: 3, plasma-exciter: 1 }
+    out: { df-jamming-capsule: 1 }
+    category: components
+    unlock: df-jammer-tower-tech
+  - id: df-crystal-shell-set
+    name: "Crystal Shell Set"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 6
+    in: { df-crystal-explosive-unit: 2, df-high-explosive-shell-set: 1, titanium-alloy: 3 }
+    out: { df-crystal-shell-set: 1 }
+    category: components
+    unlock: df-crystal-shell-set-tech
+  - id: df-prototype
+    name: "Prototype"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 2
+    in: { circuit-board: 2, df-engine: 1, iron-ingot: 3, plasma-exciter: 1 }
+    out: { df-prototype: 1 }
+    category: components
+    unlock: df-prototype-tech
+  - id: df-precision-drone
+    name: "Precision Drone"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { circuit-board: 2, df-prototype: 1, electromagnetic-turbine: 1, photon-combiner: 2 }
+    out: { df-precision-drone: 1 }
+    category: components
+    unlock: df-precision-drone-tech
+  - id: df-attack-drone
+    name: "Attack Drone"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 4
+    in: { df-prototype: 1, electromagnetic-turbine: 1, particle-container: 1, processor: 1 }
+    out: { df-attack-drone: 1 }
+    category: components
+    unlock: df-attack-drone-tech
+  - id: df-corvette
+    name: "Corvette"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 5
+    in: { particle-container: 3, processor: 2, reinforced-thruster: 1, titanium-alloy: 5 }
+    out: { df-corvette: 1 }
+    category: components
+    unlock: df-corvette-tech
+  - id: df-destroyer
+    name: "Destroyer"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 8
+    in: { frame-material: 20, processor: 4, reinforced-thruster: 4, strange-matter: 1 }
+    out: { df-destroyer: 1 }
+    category: components
+    unlock: df-destroyer-tech
+  - id: space-warper
+    name: "Space Warper"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 10
+    in: { graviton-lens: 1 }
+    out: { space-warper: 1 }
+    category: components
+    unlock: gravitational-wave-refraction
+  - id: space-warper-advanced
+    name: "Space Warper (advanced)"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 10
+    in: { gravity-matrix: 1 }
+    out: { space-warper: 8 }
+    category: components
+    unlock: gravity-matrix-technology
+  - id: mass-energy-storage
+    name: "Mass-energy Storage"
+    buildings: [miniature-particle-collider]
+    time: 2
+    in: { critical-photon: 2 }
+    out: { antimatter: 2, hydrogen: 2 }
+    category: components
+    unlock: dirac-inversion-mechanism
+  - id: df-suppressing-capsule
+    name: "Suppressing Capsule"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 8
+    in: { df-jamming-capsule: 2, super-magnetic-ring: 1, titanium-glass: 2 }
+    out: { df-suppressing-capsule: 2 }
+    category: components
+    unlock: df-suppressing-capsule-tech
+  - id: foundation
+    name: "Foundation"
+    buildings: [assembling-machine-1, assembling-machine-2, assembling-machine-3, df-recomposing-assembler]
+    time: 1
+    in: { steel: 1, stone-brick: 3 }
+    out: { foundation: 1 }
+    category: components
+    unlock: environment-modification
+  - id: electromagnetic-matrix
+    name: "Electromagnetic Matrix"
+    buildings: [matrix-lab, df-self-evolution-lab]
+    time: 3
+    in: { circuit-board: 1, magnetic-coil: 1 }
+    out: { electromagnetic-matrix: 1 }
+    category: components
+    unlock: electromagnetic-matrix-technology
+  - id: energy-matrix
+    name: "Energy Matrix"
+    buildings: [matrix-lab, df-self-evolution-lab]
+    time: 6
+    in: { energetic-graphite: 2, hydrogen: 2 }
+    out: { energy-matrix: 1 }
+    category: components
+    unlock: energy-matrix-technology
+  - id: structure-matrix
+    name: "Structure Matrix"
+    buildings: [matrix-lab, df-self-evolution-lab]
+    time: 8
+    in: { diamond: 1, titanium-crystal: 1 }
+    out: { structure-matrix: 1 }
+    category: components
+    unlock: structure-matrix-technology
+  - id: information-matrix
+    name: "Information Matrix"
+    buildings: [matrix-lab, df-self-evolution-lab]
+    time: 10
+    in: { particle-broadband: 1, processor: 2 }
+    out: { information-matrix: 1 }
+    category: components
+    unlock: information-matrix-technology
+  - id: gravity-matrix
+    name: "Gravity Matrix"
+    buildings: [matrix-lab, df-self-evolution-lab]
+    time: 24
+    in: { graviton-lens: 1, quantum-chip: 1 }
+    out: { gravity-matrix: 2 }
+    category: components
+    unlock: gravity-matrix-technology
+  - id: universe-matrix
+    name: "Universe Matrix"
+    buildings: [matrix-lab, df-self-evolution-lab]
+    time: 15
+    in:
+      {
+        antimatter: 1,
+        electromagnetic-matrix: 1,
+        energy-matrix: 1,
+        gravity-matrix: 1,
+        information-matrix: 1,
+        structure-matrix: 1,
+      }
+    out: { universe-matrix: 1 }
+    category: components
+    unlock: universe-matrix-technology

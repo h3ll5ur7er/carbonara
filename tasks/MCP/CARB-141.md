@@ -25,3 +25,4 @@ A **dev pack** is a pack in the making, kept in the app's storage as text files 
 - [x] Docs: [[Architecture/MCP server]], [[Guides/Pack authoring]]
 - [x] Found on the way: installing a pack again didn't reach open factories (the analysis manager kept the old compile, the client its pack data and same-version results); now it does
 - [x] What the tools lack goes to [[CARB-142]]
+- [x] The pack it wrote is kept as a test game, not shipped: `test-packs/dyson-sphere-program` ([[Architecture/Game packs#Test packs]])

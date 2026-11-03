@@ -1,0 +1,7 @@
+id: dyson-sphere-program
+name: "Dyson Sphere Program"
+version: 0.1.0
+engine: ^1.2
+game: { name: "Dyson Sphere Program", version: "0.10" }
+data: data/
+plugin: plugin/index.js

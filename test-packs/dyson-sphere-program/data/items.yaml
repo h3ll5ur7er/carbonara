@@ -1,0 +1,180 @@
+# Items. Dyson Sphere Program carries fluids (water, oil, hydrogen …) on belts too, so every item is solid.
+units: { rate: per_minute }
+
+items:
+  - { id: tesla-tower, name: "Tesla Tower", form: solid }
+  - { id: wireless-power-tower, name: "Wireless Power Tower", form: solid }
+  - { id: satellite-substation, name: "Satellite Substation", form: solid }
+  - { id: wind-turbine, name: "Wind Turbine", form: solid }
+  - { id: thermal-power-plant, name: "Thermal Power Plant", form: solid }
+  - { id: solar-panel, name: "Solar Panel", form: solid }
+  - { id: geothermal-power-station, name: "Geothermal Power Station", form: solid }
+  - { id: mini-fusion-power-plant, name: "Mini Fusion Power Plant", form: solid }
+  - { id: energy-exchanger, name: "Energy Exchanger", form: solid }
+  - { id: accumulator, name: "Accumulator", form: solid }
+  - { id: accumulator-full, name: "Accumulator (full)", form: solid }
+  - { id: ray-receiver, name: "Ray Receiver", form: solid }
+  - { id: artificial-star, name: "Artificial Star", form: solid }
+  - { id: conveyor-belt-1, name: "Conveyor Belt MK.I", form: solid }
+  - { id: conveyor-belt-2, name: "Conveyor Belt MK.II", form: solid }
+  - { id: conveyor-belt-3, name: "Conveyor Belt MK.III", form: solid }
+  - { id: splitter, name: "Splitter", form: solid }
+  - { id: automatic-piler, name: "Automatic Piler", form: solid }
+  - { id: traffic-monitor, name: "Traffic Monitor", form: solid }
+  - { id: spray-coater, name: "Spray Coater", form: solid }
+  - { id: storage-1, name: "Depot MK.I", form: solid }
+  - { id: storage-2, name: "Depot MK.II", form: solid }
+  - { id: storage-tank, name: "Storage Tank", form: solid }
+  - { id: logistics-distributor, name: "Logistics Distributor", form: solid }
+  - { id: planetary-logistics-station, name: "Planetary Logistics Station", form: solid }
+  - { id: interstellar-logistics-station, name: "Interstellar Logistics Station", form: solid }
+  - { id: orbital-collector, name: "Orbital Collector", form: solid }
+  - { id: sorter-1, name: "Sorter MK.I", form: solid }
+  - { id: sorter-2, name: "Sorter MK.II", form: solid }
+  - { id: sorter-3, name: "Sorter MK.III", form: solid }
+  - { id: sorter-4, name: "Pile Sorter", form: solid }
+  - { id: mining-machine, name: "Mining Machine", form: solid }
+  - { id: advanced-mining-machine, name: "Advanced Mining Machine", form: solid }
+  - { id: water-pump, name: "Water Pump", form: solid }
+  - { id: oil-extractor, name: "Oil Extractor", form: solid }
+  - { id: oil-refinery, name: "Oil Refinery", form: solid }
+  - { id: fractionator, name: "Fractionator", form: solid }
+  - { id: chemical-plant, name: "Chemical Plant", form: solid }
+  - { id: quantum-chemical-plant, name: "Quantum Chemical Plant", form: solid }
+  - { id: miniature-particle-collider, name: "Miniature Particle Collider", form: solid }
+  - { id: arc-smelter, name: "Arc Smelter", form: solid }
+  - { id: plane-smelter, name: "Plane Smelter", form: solid }
+  - { id: df-negentropy-smelter, name: "Negentropy Smelter", form: solid }
+  - { id: assembling-machine-1, name: "Assembling Machine Mk.I", form: solid }
+  - { id: assembling-machine-2, name: "Assembling Machine Mk.II", form: solid }
+  - { id: assembling-machine-3, name: "Assembling Machine Mk.III", form: solid }
+  - { id: df-recomposing-assembler, name: "Re-composing Assembler", form: solid }
+  - { id: matrix-lab, name: "Matrix Lab", form: solid }
+  - { id: df-self-evolution-lab, name: "Self-evolution Lab", form: solid }
+  - { id: holo-beacon, name: "Holo Beacon", form: solid }
+  - { id: em-rail-ejector, name: "EM-Rail Ejector", form: solid }
+  - { id: vertical-launching-silo, name: "Vertical Launching Silo", form: solid }
+  - { id: df-gauss-turret, name: "Gauss Turret", form: solid }
+  - { id: df-missile-turret, name: "Missile Turret", form: solid }
+  - { id: df-implosion-cannon, name: "Implosion Cannon", form: solid }
+  - { id: df-laser-turret, name: "Laser Turret", form: solid }
+  - { id: df-plasma-turret, name: "Plasma Turret", form: solid }
+  - { id: df-plasma-turret-sr, name: "SR Plasma Turret", form: solid }
+  - { id: df-battlefield-analysis-base, name: "Battlefield Analysis Base", form: solid }
+  - { id: df-jammer-tower, name: "Jammer Tower", form: solid }
+  - { id: df-signal-tower, name: "Signal Tower", form: solid }
+  - { id: df-planetary-shield-generator, name: "Planetary Shield Generator", form: solid }
+  - { id: ray-receiver-pro, name: "Ray Receiver (Graviton lens)", form: solid }
+  - { id: ray-receiver-dark-fog, name: "Ray Receiver (Dark Fog Lens)", form: solid }
+  - { id: iron-ore, name: "Iron Ore", form: solid }
+  - { id: copper-ore, name: "Copper Ore", form: solid }
+  - { id: stone, name: "Stone", form: solid }
+  - { id: coal, name: "Coal", form: solid }
+  - { id: silicon-ore, name: "Silicon Ore", form: solid }
+  - { id: titanium-ore, name: "Titanium Ore", form: solid }
+  - { id: water, name: "Water", form: solid }
+  - { id: crude-oil, name: "Crude Oil", form: solid }
+  - { id: hydrogen, name: "Hydrogen", form: solid }
+  - { id: deuterium, name: "Deuterium", form: solid }
+  - { id: antimatter, name: "Antimatter", form: solid }
+  - { id: df-core-element, name: "Core Element", form: solid }
+  - { id: critical-photon, name: "Critical Photon", form: solid }
+  - { id: kimberlite-ore, name: "Kimberlite Ore", form: solid }
+  - { id: iron-ingot, name: "Iron Ingot", form: solid }
+  - { id: copper-ingot, name: "Copper Ingot", form: solid }
+  - { id: stone-brick, name: "Stone Brick", form: solid }
+  - { id: energetic-graphite, name: "Energetic Graphite", form: solid }
+  - { id: high-purity-silicon, name: "High-purity Silicon", form: solid }
+  - { id: titanium-ingot, name: "Titanium Ingot", form: solid }
+  - { id: sulfuric-acid, name: "Sulfuric Acid", form: solid }
+  - { id: refined-oil, name: "Refined Oil", form: solid }
+  - { id: hydrogen-fuel-rod, name: "Hydrogen Fuel Rod", form: solid }
+  - { id: deuteron-fuel-rod, name: "Deuteron Fuel Rod", form: solid }
+  - { id: antimatter-fuel-rod, name: "Antimatter Fuel Rod", form: solid }
+  - { id: df-strange-annihilation-fuel-rod, name: "Strange Annihilation Fuel Rod", form: solid }
+  - { id: df-missile-set, name: "Missile Set", form: solid }
+  - { id: fractal-silicon, name: "Fractal Silicon", form: solid }
+  - { id: magnet, name: "Magnet", form: solid }
+  - { id: magnetic-coil, name: "Magnetic Coil", form: solid }
+  - { id: glass, name: "Glass", form: solid }
+  - { id: diamond, name: "Diamond", form: solid }
+  - { id: crystal-silicon, name: "Crystal Silicon", form: solid }
+  - { id: titanium-alloy, name: "Titanium Alloy", form: solid }
+  - { id: df-combustible-unit, name: "Combustible Unit", form: solid }
+  - { id: plastic, name: "Plastic", form: solid }
+  - { id: organic-crystal, name: "Organic Crystal", form: solid }
+  - { id: graphene, name: "Graphene", form: solid }
+  - { id: annihilation-constraint-sphere, name: "Annihilation Constraint Sphere", form: solid }
+  - { id: df-magnum-ammo-box, name: "Magnum Ammo Box", form: solid }
+  - { id: df-supersonic-missile-set, name: "Supersonic Missile Set", form: solid }
+  - { id: optical-grating-crystal, name: "Grating Crystal", form: solid }
+  - { id: steel, name: "Steel", form: solid }
+  - { id: circuit-board, name: "Circuit Board", form: solid }
+  - { id: prism, name: "Prism", form: solid }
+  - { id: electric-motor, name: "Electric Motor", form: solid }
+  - { id: microcrystalline-component, name: "Microcrystalline Component", form: solid }
+  - { id: proliferator-1, name: "Proliferator Mk.I", form: solid }
+  - { id: df-explosive-unit, name: "Explosive Unit", form: solid }
+  - { id: strange-matter, name: "Strange Matter", form: solid }
+  - { id: titanium-crystal, name: "Titanium Crystal", form: solid }
+  - { id: carbon-nanotube, name: "Carbon Nanotube", form: solid }
+  - { id: particle-broadband, name: "Particle Broadband", form: solid }
+  - { id: df-titanium-ammo-box, name: "Titanium Ammo Box", form: solid }
+  - { id: df-gravity-missile-set, name: "Gravity Missile Set", form: solid }
+  - { id: spiniform-stalagmite-crystal, name: "Stalagmite Crystal", form: solid }
+  - { id: gear, name: "Gear", form: solid }
+  - { id: plasma-exciter, name: "Plasma Exciter", form: solid }
+  - { id: photon-combiner, name: "Photon Combiner", form: solid }
+  - { id: electromagnetic-turbine, name: "Electromagnetic Turbine", form: solid }
+  - { id: processor, name: "Processor", form: solid }
+  - { id: proliferator-2, name: "Proliferator Mk.II", form: solid }
+  - { id: df-crystal-explosive-unit, name: "Crystal Explosive Unit", form: solid }
+  - { id: casimir-crystal, name: "Casimir Crystal", form: solid }
+  - { id: titanium-glass, name: "Titanium Glass", form: solid }
+  - { id: plane-filter, name: "Plane Filter", form: solid }
+  - { id: quantum-chip, name: "Quantum Chip", form: solid }
+  - { id: df-superalloy-ammo-box, name: "Superalloy Ammo Box", form: solid }
+  - { id: df-shell-set, name: "Shell Set", form: solid }
+  - { id: unipolar-magnet, name: "Unipolar Magnet", form: solid }
+  - { id: df-engine, name: "Engine", form: solid }
+  - { id: thruster, name: "Thruster", form: solid }
+  - { id: reinforced-thruster, name: "Reinforced Thruster", form: solid }
+  - { id: super-magnetic-ring, name: "Super-magnetic Ring", form: solid }
+  - { id: particle-container, name: "Particle Container", form: solid }
+  - { id: proliferator-3, name: "Proliferator Mk.III", form: solid }
+  - { id: df-prototype, name: "Prototype", form: solid }
+  - { id: df-precision-drone, name: "Precision Drone", form: solid }
+  - { id: df-attack-drone, name: "Attack Drone", form: solid }
+  - { id: df-corvette, name: "Corvette", form: solid }
+  - { id: df-destroyer, name: "Destroyer", form: solid }
+  - { id: df-plasma-capsule, name: "Plasma Capsule", form: solid }
+  - { id: df-high-explosive-shell-set, name: "High-Explosive Shell Set", form: solid }
+  - { id: fire-ice, name: "Fire Ice", form: solid }
+  - { id: logistics-bot, name: "Logistics Bot", form: solid }
+  - { id: logistics-drone, name: "Logistics Drone", form: solid }
+  - { id: logistics-vessel, name: "Interstellar Logistics Vessel", form: solid }
+  - { id: space-warper, name: "Space Warper", form: solid }
+  - { id: graviton-lens, name: "Graviton Lens", form: solid }
+  - { id: df-dark-fog-lens, name: "Dark Fog Lens", form: solid }
+  - { id: foundation, name: "Foundation", form: solid }
+  - { id: solar-sail, name: "Solar Sail", form: solid }
+  - { id: frame-material, name: "Frame Material", form: solid }
+  - { id: dyson-sphere-component, name: "Dyson Sphere Component", form: solid }
+  - { id: small-carrier-rocket, name: "Small Carrier Rocket", form: solid }
+  - { id: df-antimatter-capsule, name: "Antimatter Capsule", form: solid }
+  - { id: df-crystal-shell-set, name: "Crystal Shell Set", form: solid }
+  - { id: log, name: "Log", form: solid }
+  - { id: electromagnetic-matrix, name: "Electromagnetic Matrix", form: solid }
+  - { id: energy-matrix, name: "Energy Matrix", form: solid }
+  - { id: structure-matrix, name: "Structure Matrix", form: solid }
+  - { id: information-matrix, name: "Information Matrix", form: solid }
+  - { id: gravity-matrix, name: "Gravity Matrix", form: solid }
+  - { id: universe-matrix, name: "Universe Matrix", form: solid }
+  - { id: df-dark-fog-matrix, name: "Dark Fog Matrix", form: solid }
+  - { id: df-energy-shard, name: "Energy Shard", form: solid }
+  - { id: df-silicon-based-neuron, name: "Silicon-based Neuron", form: solid }
+  - { id: df-negentropy-singularity, name: "Negentropy Singularity", form: solid }
+  - { id: df-matter-recombinator, name: "Matter Recombinator", form: solid }
+  - { id: df-jamming-capsule, name: "Jamming Capsule", form: solid }
+  - { id: df-suppressing-capsule, name: "Suppressing Capsule", form: solid }
+  - { id: plant-fuel, name: "Plant Fuel", form: solid }

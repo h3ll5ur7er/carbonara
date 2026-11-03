@@ -1,0 +1,20 @@
+# Raw resources: veins, oceans, oil seeps and gas giants. A planet's veins have no fixed limit.
+resources:
+  - { item: coal, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: copper-ore, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: crude-oil, extractors: [oil-extractor] }
+  - { item: fire-ice, extractors: [advanced-mining-machine, mining-machine, orbital-collector] }
+  - { item: fractal-silicon, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: iron-ore, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: kimberlite-ore, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: water, extractors: [water-pump] }
+  - { item: optical-grating-crystal, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: organic-crystal, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: silicon-ore, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: spiniform-stalagmite-crystal, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: stone, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: sulfuric-acid, extractors: [water-pump] }
+  - { item: titanium-ore, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: unipolar-magnet, extractors: [advanced-mining-machine, mining-machine] }
+  - { item: deuterium, extractors: [orbital-collector] }
+  - { item: hydrogen, extractors: [orbital-collector] }

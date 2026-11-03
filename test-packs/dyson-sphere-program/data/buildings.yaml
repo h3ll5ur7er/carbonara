@@ -1,0 +1,25 @@
+# Buildings: crafting speed, and power in MW at full work (the idle drain is left out).
+buildings:
+  - { id: assembling-machine-1, name: "Assembling Machine Mk.I", speed: 0.75, power: { consume: 0.27 } }
+  - { id: assembling-machine-2, name: "Assembling Machine Mk.II", power: { consume: 0.54 } }
+  - { id: assembling-machine-3, name: "Assembling Machine Mk.III", speed: 1.5, power: { consume: 1.08 } }
+  - { id: df-recomposing-assembler, name: "Re-composing Assembler", speed: 3, power: { consume: 2.7 } }
+  - { id: energy-exchanger, name: "Energy Exchanger", power: { consume: 54 } }
+  - { id: arc-smelter, name: "Arc Smelter", power: { consume: 0.36 } }
+  - { id: plane-smelter, name: "Plane Smelter", speed: 2, power: { consume: 1.44 } }
+  - { id: df-negentropy-smelter, name: "Negentropy Smelter", speed: 3, power: { consume: 2.88 } }
+  - { id: oil-refinery, name: "Oil Refinery", power: { consume: 0.96 } }
+  - { id: chemical-plant, name: "Chemical Plant", power: { consume: 0.72 } }
+  - { id: quantum-chemical-plant, name: "Quantum Chemical Plant", speed: 2, power: { consume: 2.16 } }
+  - { id: ray-receiver, name: "Ray Receiver" }
+  - { id: ray-receiver-pro, name: "Ray Receiver (Graviton lens)" }
+  - { id: ray-receiver-dark-fog, name: "Ray Receiver (Dark Fog Lens)" }
+  - { id: fractionator, name: "Fractionator", power: { consume: 0.72 } }
+  - { id: miniature-particle-collider, name: "Miniature Particle Collider", power: { consume: 12 } }
+  - { id: matrix-lab, name: "Matrix Lab", power: { consume: 0.48 } }
+  - { id: df-self-evolution-lab, name: "Self-evolution Lab", speed: 3, power: { consume: 1.92 } }
+  - { id: mining-machine, name: "Mining Machine" }
+  - { id: advanced-mining-machine, name: "Advanced Mining Machine", speed: 2 }
+  - { id: oil-extractor, name: "Oil Extractor", power: { consume: 0.84 } }
+  - { id: water-pump, name: "Water Pump", power: { consume: 0.3 } }
+  - { id: orbital-collector, name: "Orbital Collector" }

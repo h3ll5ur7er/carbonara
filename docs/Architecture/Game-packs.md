@@ -200,6 +200,12 @@ Conventions the importer follows ([[packs/factorio/plugin/importer.ts]]):
 - Icons are matched by prototype name, then by the dump's icon file name. Factorio's own icons are strips of mipmaps; `pack:import` takes an image wider than tall to be one and uses its left square.
 - **Recipe groups** ([[packs/factorio/plugin/groups.ts]]): categories are the crafting menu's rows (item subgroups, named from their ids: "Science pack"), under their tab's name as the section ("Intermediate products"), in the menu's order. A recipe sits in its own row, else its main product's; recycling sits with what it takes apart. Unlocks are the technologies that unlock recipes, under the latest science pack they need ("Logistic science pack"; one researched by a trigger takes its prerequisites'), ordered by that pack, then by depth in the tree; later levels are named after the first ("Automation 2"). A recipe that several technologies unlock takes the earliest; one enabled from the start has none; power generation unlocks with its building.
 
+## Test packs
+
+`test-packs/` holds packs Carbonara doesn't ship: test games for trying add-ons (plugins, tools, MCP clients) against a real game's size and rules. Only `packs/` is bundled into the app, so nothing there reaches a build; [[tools/pack-cli/test-packs.test.ts]] checks that each one still builds, validates and loads its plugin. `pnpm carbonara-pack build test-packs/<pack>` makes a `.cpack` to drop on the app.
+
+- **`dyson-sphere-program`** (Dyson Sphere Program 0.10): 176 items, 23 buildings, 167 recipes from FactorioLab's data, technologies as unlocks, rare-resource recipes as alternates, and a plugin for proliferators (extra products or speedup, the spray it uses, the extra power). Written through the MCP pack authoring tools ([[CARB-141]]). Every item is solid: the game carries fluids on belts.
+
 ## Assets and permissions
 
 Every pack bundles its full data and icons; there are no install-path lookups at runtime. Before we publish a build that includes a game's pack, we get the publisher's OK or confirm their fan-content policy covers it, and record the result in the pack's `CREDITS.md`. Each pack is a separate unit, so a takedown request affects only that game's pack.
